@@ -1,0 +1,345 @@
+/* 윈도우 기본 여백 제거 & 스크롤 방지 */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 1. 상단 내비게이션 바 */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(20, 20, 20, 0.9); /* 반투명 검정 */
+  backdrop-filter: blur(10px); /* 블러 효과 */
+  display: flex;
+  justify-content: space-between; /* 양끝 정렬 */
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 1000; /* 지도보다 위에 */
+  border-bottom: 1px solid #444;
+}
+
+.nav-right {
+  display: flex;
+  gap: 15px; /* 버튼 사이 간격 */
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.save-space-btn {
+  background: #4db5ff;
+  color: #1a1a1a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.save-space-btn:hover {
+  background: #7ccbff;
+}
+
+/* 2. 오른쪽 사이드바 (저장 공간) */
+.sidebar {
+  position: fixed;
+  top: 60px; /* 네비게이션 바 아래 */
+  right: -400px; /* 평소에는 숨김 */
+  width: 350px;
+  height: calc(100vh - 60px);
+  background: #1a1a1a;
+  border-left: 1px solid #444;
+  z-index: 999;
+  transition: right 0.3s ease; /* 스르륵 열리는 효과 */
+  padding: 20px;
+  box-sizing: border-box;
+  color: white;
+  overflow-y: auto; /* 내용 많으면 스크롤 */
+}
+
+.sidebar.open {
+  right: 0; /* 열리면 화면 안으로 */
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* 필터 영역 */
+.sidebar-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-select, .filter-input {
+  padding: 10px;
+  background: #333;
+  border: 1px solid #555;
+  color: white;
+  border-radius: 5px;
+}
+
+/* 카드 리스트 디자인 */
+.uni-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.card-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h4 {
+  margin: 0 0 5px 0;
+  color: #fff;
+}
+
+.card-rank {
+  color: #f1c40f; /* 금색 */
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+.card-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #4db5ff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card-delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+/* 기존 지도 마커 등 디자인 유지 */
+.custom-marker {
+  font-size: 35px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+}
+.custom-marker:hover {
+  transform: scale(1.5) translateY(-5px);
+}
+
+/* 팝업 저장 버튼 */
+.popup-card {
+  color: #333;
+  text-align: center;
+  min-width: 150px;
+}
+.save-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #eee;
+  font-weight: bold;
+}
+.save-btn.saved {
+  background: #2ecc71; /* 저장됨: 초록색 */
+  color: white;
+}
+
+/* 지도 상단 중앙 필터 패널 */
+.filter-panel {
+  position: absolute;
+  top: 70px; /* 네비게이션 바 바로 아래 */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 30, 0.9);
+  padding: 10px 20px;
+  border-radius: 30px;
+  display: flex;
+  gap: 20px;
+  backdrop-filter: blur(5px);
+  border: 1px solid #555;
+  z-index: 500;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.filter-group select {
+  background: #444;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 마커 위에 순위 뱃지 달기 */
+.marker-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marker-badge {
+  background: #f1c40f;
+  color: #1a1a1a;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-bottom: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* 팝업창 내부 순위 박스 */
+.rank-box {
+  background: #333;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border: 1px solid #555;
+}
+
+.rank-box small {
+  display: block;
+  color: #aaa;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.rank-box strong {
+  font-size: 20px;
+  color: #4db5ff;
+}
+
+.rank-sub {
+  font-size: 11px;
+  color: #888;
+  margin-left: 5px;
+}
+
+.sidebar-info {
+  background: #222;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid #444;
+}
+/* [NEW] 호버 프리뷰 (동그란 사진) */
+.hover-preview {
+  position: absolute;
+  bottom: 50px; /* 핀 위쪽에 뜨도록 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%; /* 완전 동그라미 */
+  border: 3px solid #f1c40f; /* 금색 테두리 (나중에 이미지로 교체 가능) */
+  background: #000;
+  overflow: hidden; /* 사진이 동그라미 밖으로 안 튀어나오게 */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  animation: popUp 0.2s ease-out; /* 뽕! 하고 나오는 애니메이션 */
+  pointer-events: none; /* 마우스가 사진에 걸리지 않게 */
+}
+
+.hover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 찌그러지지 않고 꽉 차게 */
+}
+
+/* 뽕! 애니메이션 */
+@keyframes popUp {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* [NEW] 사이드바 안의 웹사이트 버튼 */
+.website-btn {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  padding: 6px;
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  transition: 0.2s;
+}
+
+.website-btn:hover {
+  background: #555;
+  border-color: #777;
+}
+
+/* [NEW] 팝업창 안의 웹사이트 링크 */
+.popup-link-btn {
+  display: block;
+  margin: 10px 0;
+  color: #4db5ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+.popup-link-btn:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "UMass Amherst",
+    "lat": 42.3868,
+    "lng": -72.5301,
+    "desc": "Top University in USA",
+    "country": "USA",
+    "region": "Massachusetts",
+    "url": "https://www.umass.edu",
+    "img": "https://via.placeholder.com/300",
+    "ranks": {
+      "world": 194,
+      "country": 24,
+      "region": 5,
+      "major_world": {
+        "cs": 47,
+        "art": 88
+      },
+      "major_country": {
+        "cs": 6,
+        "art": 4
+      }
+    }
+  },
+  {
+    "id": 2,
+    "name": "Seoul Nat'l Univ",
+    "lat": 37.4593,
+    "lng": 126.9519,
+    "desc": "Top University in KOR",
+    "country": "KOR",
+    "region": "Seoul",
+    "url": "https://www.snu.ac.kr",
+    "img": "https://via.placeholder.com/300",
+    "ranks": {
+      "world": 142,
+      "country": 23,
+      "region": 2,
+      "major_world": {
+        "cs": 3,
+        "art": 89
+      },
+      "major_country": {
+        "cs": 36,
+        "art": 38
+      }
+    }
+  },
+  {
+    "id": 3,
+    "name": "University of Toronto",
+    "lat": 43.6629,
+    "lng": -79.3957,
+    "desc": "Top University in CAN",
+    "country": "CAN",
+    "region": "Ontario",
+    "url": "https://www.utoronto.ca",
+    "img": "https://via.placeholder.com/300",
+    "ranks": {
+      "world": 138,
+      "country": 35,
+      "region": 10,
+      "major_world": {
+        "cs": 64,
+        "art": 45
+      },
+      "major_country": {
+        "cs": 1,
+        "art": 6
+      }
+    }
+  }
+]
